@@ -1,6 +1,2 @@
 aaabbcbbcccccbbccccccaaaaabbbb
-Dit is een eenvoudig testbestand zonder cijfers.
-Het bevat woorden die opeenvolgende letters herhalen, zoals
-booooom, zeeeee, hallooooo en braaaaaaf.
-Vervang dit bestand gerust door een echte tekst van minstens
-vijfhonderd woorden om de compressiefactor goed te testen.
+
