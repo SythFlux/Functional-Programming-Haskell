@@ -17,11 +17,11 @@ gewicht :: HuffTree -> Int
 gewicht (Leaf w _)     = w
 gewicht (Branch w _ _) = w
 
--- Stap 1: tel hoe vaak elke letter voorkomt
+-- tel hoe vaak elke letter voorkomt
 tel :: String -> [(Char, Int)]
 tel tekst = map (\g -> (head g, length g)) (group (sort tekst))
 
--- Stap 2: bouw de coderingsboom door telkens de twee lichtste bomen samen te voegen
+-- bouw de coderingsboom door telkens de twee lichtste bomen samen te voegen
 bouwBoom :: [(Char, Int)] -> HuffTree
 bouwBoom telling = combineer (map maakBlad telling)
   where
@@ -32,7 +32,7 @@ bouwBoom telling = combineer (map maakBlad telling)
           samen      = Branch (gewicht a + gewicht b) a b
       in combineer (samen : rest)
 
--- Stap 3: stel de codetabel op (letter -> bitpatroon): links = '0', rechts = '1'
+-- stel de codetabel op (letter -> bitpatroon): links = '0', rechts = '1'
 codes :: HuffTree -> [(Char, String)]
 codes (Leaf _ c) = [(c, "0")]
 codes boom = loop boom ""
@@ -41,7 +41,7 @@ codes boom = loop boom ""
     loop (Branch _ links rechts) pad =
       loop links (pad ++ "0") ++ loop rechts (pad ++ "1")
 
--- Stap 4: comprimeer de tekst door elke letter te vervangen door zijn bitpatroon
+-- comprimeer de tekst door elke letter te vervangen door zijn bitpatroon
 encode :: HuffTree -> String -> String
 encode boom tekst =
   let tabel = M.fromList (codes boom)
