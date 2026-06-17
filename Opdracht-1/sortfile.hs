@@ -2,7 +2,7 @@ module Main where
 
 -- getArgs haalt de argumenten op die je op de commandline meegeeft
 import System.Environment (getArgs)
--- sort sorteert een lijst (en een String is een lijst van Char)
+-- sort sorteert een lijst en een String is een lijst van Char
 import Data.List (sort)
 
 main :: IO ()
@@ -19,3 +19,6 @@ main = do
       putStrLn "done..."
     -- verkeerd aantal argumenten: laat zien hoe je het programma gebruikt
     _ -> putStrLn "gebruik: sortfile <invoerbestand> <doelbestand>"
+
+-- ghc sortfile.hs
+-- ./sortfile.exe text.txt sorted.txt

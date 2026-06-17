@@ -6,13 +6,13 @@ import Data.Ord (comparing)
 import qualified Data.Map as M
 
 -- De Huffman-boom:
--- - een Leaf bevat een gewicht (hoe vaak een letter voorkomt) en de letter
--- - een Branch bevat het opgetelde gewicht en twee deelbomen
+-- een Leaf bevat een gewicht hoe vaak een letter voorkomt en de letter
+-- een Branch bevat het opgetelde gewicht en twee deelbomen
 data HuffTree = Leaf Int Char
               | Branch Int HuffTree HuffTree
               deriving (Show, Read)
 
--- het gewicht (aantal voorkomens) van een boom opvragen
+-- het gewicht aantal voorkomens van een boom opvragen
 gewicht :: HuffTree -> Int
 gewicht (Leaf w _)     = w
 gewicht (Branch w _ _) = w
@@ -32,7 +32,7 @@ bouwBoom telling = combineer (map maakBlad telling)
           samen      = Branch (gewicht a + gewicht b) a b
       in combineer (samen : rest)
 
--- stel de codetabel op (letter -> bitpatroon): links = '0', rechts = '1'
+-- stel de codetabel op links = 0 rechts = 1
 codes :: HuffTree -> [(Char, String)]
 codes (Leaf _ c) = [(c, "0")]
 codes boom = loop boom ""
@@ -51,14 +51,14 @@ main :: IO ()
 main = do
   args <- getArgs
   case args of
-    -- drie argumenten: invoer, het gecomprimeerde bestand en het boombestand
+    -- drie argumenten: invoer het gecomprimeerde bestand en het boombestand
     [invoer, gecomprimeerd, boomBestand] -> do
       tekst <- readFile invoer
       let boom = bouwBoom (tel tekst)
           bits = encode boom tekst
       writeFile gecomprimeerd bits
       writeFile boomBestand (show boom)
-      -- bereken de compressiefactor: elke letter was oorspronkelijk 8 bits
+      -- bereken de compressiefactor elke letter was oorspronkelijk 8 bits
       let aantalChars   = length tekst
           origineleBits = aantalChars * 8
           nieuweBits    = length bits

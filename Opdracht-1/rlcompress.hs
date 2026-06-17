@@ -5,15 +5,15 @@ import System.Environment (getArgs)
 import Data.List (group)
 
 -- Het run-length algoritme: comprimeer een String.
--- Voorbeeld: "aaabbc" wordt "3a2bc"
--- (een groepje van 1 teken schrijven we zonder getal, want "1c" is langer dan "c")
+-- aaabbc wordt 3a2bc
+-- een groepje van 1 teken schrijven we zonder getal, want 1c is langer dan c
 compress :: String -> String
 compress tekst = concatMap codeerGroep (group tekst)
   where
     codeerGroep groep
-      -- één teken: schrijf alleen het teken
+      -- één teken schrijf alleen het teken
       | length groep == 1 = [head groep]
-      -- meerdere tekens: schrijf het aantal gevolgd door het teken
+      -- meerdere tekens schrijf het aantal gevolgd door het teken
       | otherwise         = show (length groep) ++ [head groep]
 
 main :: IO ()
@@ -25,7 +25,7 @@ main = do
       tekst <- readFile invoer
       let gecomprimeerd = compress tekst
       writeFile doel gecomprimeerd
-      -- bereken de compressiefactor (kleiner = beter)
+      -- bereken de compressiefactor kleiner = beter
       let origineel = length tekst
           nieuw     = length gecomprimeerd
           factor    = nieuw * 100 `div` origineel
@@ -34,3 +34,7 @@ main = do
       putStrLn ("factor: " ++ show nieuw ++ "/" ++ show origineel ++ "*100=" ++ show factor ++ "%")
       putStrLn "done..."
     _ -> putStrLn "gebruik: rlcompress <invoerbestand> <doelbestand>"
+
+
+-- ghc rlcompress.hs
+-- ./rlcompress.exe sorted.txt compressed.txt
